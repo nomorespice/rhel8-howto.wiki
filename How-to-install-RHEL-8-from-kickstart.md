@@ -348,24 +348,14 @@ Be sure to add any inbound access rules that are required.
 mkdir /script
 
 /bin/cat <<\EOT >/script/fw.sh
-/#!/bin/bash
-# fw.sh
-# Firewall Configuration Script
-#
-# Command Variables
+<pre>#!/bin/bash</pre>
 NFT=/usr/sbin/nft
-#
-# File/Directory Variables
 NFTCONF=/etc/sysconfig/nftables.conf
-#
-# Flush all firewall chains
 $NFT flush ruleset
-#
 $NFT add table inet filter
 $NFT add chain inet filter input { type filter hook input priority 0\; policy drop \; }
 $NFT add chain inet filter forward { type filter hook forward priority 0\; policy drop \; }
 $NFT add chain inet filter output { type filter hook output priority 0\; policy drop \; }
-#
 $NFT add rule inet filter input ct state invalid drop
 $NFT add rule inet filter input ct state related,established accept
 $NFT add rule inet filter input iif lo accept
@@ -376,16 +366,11 @@ $NFT add rule inet filter input ip6 daddr ff02::1 drop
 $NFT add rule inet filter input ip version 4 log prefix \"NFTABLE-IN \" level debug drop
 $NFT add rule inet filter input ip6 version 6 log prefix \"NF6TABLE-IN \" level debug drop
 $NFT add rule inet filter input counter drop
-#
 $NFT add rule inet filter output oif lo accept
 $NFT add rule inet filter output oif lo ip6 saddr ::1 accept
 $NFT add rule inet filter output meta l4proto ipv6-icmp accept
 $NFT add rule inet filter output counter ct state new,related,established accept
-#
-#
-# Have these rules take effect when server is started
 $NFT list ruleset > $NFTCONF
-#
 exit
 EOT
 
