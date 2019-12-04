@@ -17,7 +17,7 @@ Begin with an automated install utilizing the following kickstart file.
 <li>Modify the DNS configration</li>
 </ul>
 
-<div class="scroll-box"><pre>
+<div class="scroll-box"><pre><code>
 %pre
 iotty=`tty`
 exec < $iotty > $iotty 2> $iotty
@@ -116,7 +116,7 @@ EOT
 %end
 
 reboot
-</pre></div>
+</code></pre></div>
 
 Configure the Chrony time service.
 
