@@ -1,5 +1,3 @@
-## How to install RHEL 8 from kickstart
-
 Red Hat Enterprise Linux 8 provides core operating system functions and capabilities for application infrastructure. This guide will walk you through the process of installing and securing a Red Hat Enterprise Linux 8 server.
 
 > This document assumes that:
