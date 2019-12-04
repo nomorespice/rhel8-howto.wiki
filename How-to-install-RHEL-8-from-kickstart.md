@@ -197,3 +197,132 @@ EOT
 /bin/echo "root" > /etc/cron.allow
 /bin/echo "root" > /etc/at.allow
 ```
+
+### Configure the sshd service
+
+```bash
+/bin/sed -i "s/#AddressFamily any/AddressFamily inet6/" /etc/ssh/sshd_config
+/bin/sed -i "s/#Port 22/Port 5224/" /etc/ssh/sshd_config
+/bin/sed -i "s/PermitRootLogin yes/PermitRootLogin no/" /etc/ssh/sshd_config
+/bin/sed -i "s/#Banner none/Banner \/etc\/issue/" /etc/ssh/sshd_config
+/bin/sed -i "s/X11Forwarding yes/X11Forwarding no/" /etc/ssh/sshd_config
+/bin/sed -i "s/#MaxAuthTries 6/MaxAuthTries 3/" /etc/ssh/sshd_config
+/bin/sed -i '/RekeyLimit/ a Ciphers aes256-ctr,aes192-ctr,aes128-ctr' /etc/ssh/sshd_config
+/bin/sed -i "s/#LoginGraceTime 2m/LoginGraceTime 60/" /etc/ssh/sshd_config
+/bin/sed -i "s/#AllowTcpForwarding yes/AllowTcpForwarding no/" /etc/ssh/sshd_config
+/bin/sed -i "s/#MaxStartups 10:30:100/MaxStartups 10:30:60/" /etc/ssh/sshd_config
+/bin/sed -i "s/#MaxSessions 10/MaxSessions 4/" /etc/ssh/sshd_config
+```
+
+### Install the OSSEC HIDS client
+
+> Be sure to modify the OSSEC server IP address.
+
+```bash
+/bin/mkdir /var/src
+/bin/wget -q https://github.com/ossec/ossec-hids/archive/3.3.0.tar.gz -O /var/src/ossec-hids-3.3.0.tar.gz
+/bin/tar -zxvf /var/src/ossec-hids-3.3.0.tar.gz -C /var/src
+/bin/cat <<\EOT >/var/src/ossec-hids-3.3.0/etc/preloaded-vars.conf
+USER_NO_STOP="y"
+USER_INSTALL_TYPE="agent"
+USER_DIR="/var/ossec"
+USER_ENABLE_ACTIVE_RESPONSE="y"
+USER_ENABLE_SYSCHECK="y"
+USER_ENABLE_ROOTCHECK="y"
+USER_UPDATE="y"
+USER_UPDATE_RULES="y"
+USER_AGENT_SERVER_IP="192.168.1.10"
+EOT
+
+/var/src/ossec-hids-3.3.0/install.sh
+/bin/touch /var/ossec/etc/shared/agent.conf
+
+/bin/cat <<\EOT >/var/ossec/etc/ossec.conf
+<ossec_config> 
+ <client> 
+  <server-ip>192.168.1.10</server-ip> 
+ </client> 
+ <syscheck> 
+  <!-- Frequency that syscheck is executed - default to every 22 hours --> 
+  <frequency>79200</frequency> 
+
+  <!-- Directories to check (perform all possible verifications) --> 
+  <directories check_all="yes">/etc,/usr/bin,/usr/sbin</directories> 
+  <directories check_all="yes">/bin,/sbin</directories> 
+
+  <!-- Files/directories to ignore --> <ignore>/etc/mtab</ignore> 
+  <ignore>/etc/mnttab</ignore> 
+  <ignore>/etc/hosts.deny</ignore> 
+  <ignore>/etc/mail/statistics</ignore> 
+  <ignore>/etc/random-seed</ignore> 
+  <ignore>/etc/adjtime</ignore> 
+  <ignore>/etc/httpd/logs</ignore> 
+  <ignore>/etc/utmpx</ignore> 
+  <ignore>/etc/wtmpx</ignore> 
+  <ignore>/etc/cups/certs</ignore> 
+  <ignore>/etc/dumpdates</ignore> 
+  <ignore>/etc/svc/volatile</ignore> 
+  <ignore>/etc/alsa/pcm</ignore> 
+  <ignore>/etc/asound.state</ignore> 
+  <ignore>/etc/blkid/blkid.tab.old</ignore> 
+  <ignore>/etc/blkid/blkid.tab</ignore> 
+  <ignore>/etc/aliases.db</ignore> 
+  <ignore>/etc/sysconfig/hwconf</ignore> 
+ </syscheck> 
+
+ <rootcheck> 
+  <rootkit_files>/var/ossec/etc/shared/rootkit_files.txt</rootkit_files> 
+  <rootkit_trojans>/var/ossec/etc/shared/rootkit_trojans.txt</rootkit_trojans> 
+  <system_audit>/var/ossec/etc/shared/system_audit_rcl.txt</system_audit> 
+  <system_audit>/var/ossec/etc/shared/cis_rhel8_linux_rcl.txt</system_audit> 
+ </rootcheck> 
+ 
+ <active-response> 
+  <disabled>yes</disabled> 
+ </active-response> 
+
+ <!-- Files to monitor (localfiles) --> 
+
+ <localfile> 
+  <log_format>syslog</log_format> 
+  <location>/var/log/messages</location> 
+ </localfile> 
+
+ <localfile> 
+  <log_format>syslog</log_format> 
+  <location>/var/log/secure</location> 
+ </localfile> 
+
+ <localfile> 
+  <log_format>syslog</log_format> 
+  <location>/var/log/maillog</location> 
+ </localfile> 
+
+ <localfile> 
+  <log_format>full_command</log_format> 
+  <command>last -n 5</command> 
+ </localfile> 
+
+ <localfile> 
+  <log_format>syslog</log_format> 
+  <location>/var/log/nftables</location> 
+ </localfile> 
+
+ <localfile> 
+  <log_format>syslog</log_format> 
+  <location>/var/log/cron</location> 
+ </localfile> 
+
+ <localfile> 
+  <log_format>syslog</log_format> 
+  <location>/var/log/audit/audit.log</location> 
+ </localfile>
+ 
+ <localfile> 
+  <log_format>syslog</log_format> 
+  <location>/var/log/sudo.log</location> 
+ </localfile>
+</ossec_config>
+
+EOT
+```
