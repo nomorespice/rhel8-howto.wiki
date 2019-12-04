@@ -400,3 +400,162 @@ EOT
 & stop
 EOT
 ```
+
+### Configure the sysctl and selinux settings via tuned
+
+```bash
+mkdir /etc/tuned/system_vm
+cat << EOT >/etc/tuned/system_vm/tuned.conf
+[main]
+summary=Custom system profile
+include=virtual-guest
+[selinux]
+avc_cache_threshold=8192
+[sysctl]
+net.ipv4.conf.all.forwarding=0
+net.ipv4.conf.all.send_redirects=0
+net.ipv4.conf.default.send_redirects=0
+net.ipv4.conf.all.accept_source_route=0
+net.ipv4.conf.default.accept_source_route=0
+net.ipv4.conf.all.accept_redirects=0
+net.ipv4.conf.default.accept_redirects=0
+net.ipv4.conf.all.secure_redirects=0
+net.ipv4.conf.default.secure_redirects=0
+net.ipv4.conf.all.log_martians=1
+net.ipv4.conf.default.log_martians=1
+net.ipv4.conf.all.rp_filter=1
+net.ipv4.conf.default.rp_filter=1
+net.ipv4.icmp_echo_ignore_broadcasts=1
+net.ipv4.icmp_ignore_bogus_error_responses=1
+net.ipv4.tcp_syncookies=1
+net.ipv4.ip_local_port_range=16384 65535
+net.ipv4.tcp_keepalive_time=300
+net.ipv6.conf.all.accept_ra=0
+net.ipv6.conf.default.accept_ra=0
+net.ipv6.conf.all.accept_redirects=0
+net.ipv6.conf.default.accept_redirects=0
+net.ipv6.conf.all.disable_ipv6=0
+net.ipv6.conf.default.disable_ipv6=0
+net.ipv6.conf.lo.disable_ipv6=0
+EOT
+/sbin/tuned-adm profile doit_vm
+```
+
+### Configure the system banners
+
+```bash
+/bin/mv /etc/issue /etc/issue.orig
+/bin/cat << EOT >/etc/issue
+
+WARNING: To protect the system from fraud and abuse, activities
+on this system are monitored and subject to audit. Use of this
+system is expressed consent to monitor.
+
+EOT
+
+/bin/mv /etc/issue.net /etc/issue.net.orig
+/bin/cat << EOT >/etc/issue.net
+
+WARNING: To protect the system from fraud and abuse, activities
+on this system are monitored and subject to audit. Use of this
+system is expressed consent to monitor.
+
+EOT
+```
+
+### Configure user environment
+
+```bash
+/bin/echo -E "alias vi='vim'" >> /root/.bashrc
+/bin/echo -E "HISTTIMEFORMAT=\"%Y/%m/%d - %H:%M:%S \"" >> /root/.bashrc
+/bin/echo -E "TMOUT=3600" >> /root/.bashrc
+/bin/echo -E "readonly TMOUT" >> /root/.bashrc
+/bin/echo -E "export TMOUT" >> /root/.bashrc
+
+/bin/echo -E "alias vi='vim'" >> /etc/skel/.bashrc
+/bin/echo -E "HISTTIMEFORMAT=\"%Y/%m/%d - %H:%M:%S \"" >> /etc/skel/.bashrc
+/bin/echo -E "TMOUT=3600" >> /etc/skel/.bashrc
+/bin/echo -E "readonly TMOUT" >> /etc/skel/.bashrc
+/bin/echo -E "export TMOUT" >> /etc/skel/.bashrc
+
+/bin/sed -i 's/umask 002/umask 027/' /etc/bashrc
+/bin/sed -i 's/umask 002/umask 027/' /etc/profile
+
+/bin/echo "TMOUT=900" >> /etc/bashrc
+/bin/echo "TMOUT=900" >> /etc/profile
+```
+
+### Disable insecure technologies
+
+```bash
+/bin/cat << EOT >/etc/modprobe.d/cramfs.conf
+install cramfs /bin/true
+EOT
+
+/bin/cat << EOT >/etc/modprobe.d/squashfs.conf
+install squashfs /bin/true
+EOT
+
+/bin/cat << EOT >/etc/modprobe.d/udf.conf
+install udf /bin/true
+EOT
+
+/bin/cat << EOT >/etc/modprobe.d/vfat.conf
+install vfat /bin/true
+EOT
+
+/bin/cat << EOT >/etc/modprobe.d/dccp.conf
+install dccp /bin/true
+EOT
+
+/bin/cat << EOT >/etc/modprobe.d/sctp.conf
+install sctp /bin/true
+EOT
+
+/bin/cat << EOT >/etc/modprobe.d/rds.conf
+install rds /bin/true
+EOT
+
+/bin/cat << EOT >/etc/modprobe.d/tipc.conf
+install tipc /bin/true
+EOT
+```
+
+### Set security on the temporary file system
+
+```bash
+/bin/echo -E "tmpfs                                     /dev/shm                tmpfs   nodev,noexec,nosuid 0 0" >> /etc/fstab
+```
+
+### Configure sudo command auditing
+
+```bash
+/bin/sed -i "/Defaults specification/ a Defaults use_pty" /etc/sudoers
+/bin/sed -i "/Defaults specification/ a Defaults logfile\=\"\/var\/log\/sudo.log\"" /etc/sudoers
+/bin/touch /var/log/sudo.log
+/bin/sed -i "/messages/ i \/var\/log\/sudo.log" /etc/logrotate.d/syslog
+```
+
+### Set a GRUB password
+
+> Be sure to modify the encrypted password.
+
+```bash
+/bin/cat << EOT >/boot/grub2/user.cfg
+GRUB2_PASSWORD=grub.pbkdf2.sha512.PASSWORD
+EOT
+/bin/chmod 600 /boot/grub2/user.cfg
+/usr/sbin/grub2-mkconfig -o /boot/grub2/grub.cfg
+```
+
+### Limit memory core dump size
+
+```bash
+/bin/echo '* hard core 0' >> /etc/security/limits.conf
+```
+
+### Secure root account console login
+
+```bash
+/bin/echo > /etc/securetty
+```
