@@ -7,7 +7,7 @@ This document assumes that:
 
 Begin with an automated install utilizing the following kickstart file.
 
-Be sure to modify the following to customize for your environment:
+<mark>Be sure to modify the following to customize for your environment:</mark>
 <ul>
 <li>Modify the HTTP install IP/URL address</li>
 <li>Add an encrypted root password</li>
