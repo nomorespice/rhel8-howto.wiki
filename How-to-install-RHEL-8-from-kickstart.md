@@ -644,11 +644,8 @@ Be sure to modify the IP addresses/hostnames.
 <div class="scroll-box"><pre>
 /bin/echo -E "#!/bin/bash" > /root/runonce.sh
 /bin/echo -E '/bin/nmcli con del "Wired connection 1"' >> /root/runonce.sh
-if [ "$PROXY" = "yes" ]; then
 /bin/echo -E '/bin/nmcli con add con-name eth0 ifname eth0 type ethernet ip4 192.168.1.10/24 gw4 192.168.1.1 ip6 fd00:0:0:0::63/64 gw6 fd00:0:0:0::1' >> /root/runonce.sh
 /bin/echo -E 'nmcli con mod eth0 ipv6.addresses "fd00:0:0:0::63/64"' >> /root/runonce.sh
-else
-fi
 /bin/echo -E "/bin/nmcli networking off" >> /root/runonce.sh
 /bin/echo -E "/bin/nmcli networking on" >> /root/runonce.sh
 /bin/echo -E "/sbin/semanage port -a -t ssh_port_t -p tcp 5224" >> /root/runonce.sh
