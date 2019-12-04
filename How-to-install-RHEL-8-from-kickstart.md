@@ -559,3 +559,149 @@ EOT
 ```bash
 /bin/echo > /etc/securetty
 ```
+
+### Configure user authentication and password settings
+
+```bash
+/bin/sed -i 's/PASS_MAX_DAYS\t99999/PASS_MAX_DAYS\t90/' /etc/login.defs
+/bin/sed -i 's/PASS_MIN_DAYS\t0/PASS_MIN_DAYS\t7/' /etc/login.defs
+
+/bin/sed -i "s/# minlen = 9/minlen = 14/" /etc/security/pwquality.conf
+/bin/sed -i "s/# dcredit = 1/dcredit = -1/" /etc/security/pwquality.conf
+/bin/sed -i "s/# ucredit = 1/ucredit = -1/" /etc/security/pwquality.conf
+/bin/sed -i "s/# lcredit = 1/lcredit = -1/" /etc/security/pwquality.conf
+/bin/sed -i "s/# ocredit = 1/ocredit = -1/" /etc/security/pwquality.conf
+
+/sbin/useradd -D -f 30
+```
+
+### Configure auditd
+
+```bash
+/bin/sed -i "s/space_left_action = SYSLOG/space_left_action = EMAIL/" /etc/audit/auditd.conf
+/bin/sed -i 's/admin_space_left_action = SUSPEND/admin_space_left_action = HALT/' /etc/audit/auditd.conf
+/bin/sed -i 's/max_log_file_action = ROTATE/max_log_file_action = keep_logs/' /etc/audit/auditd.conf
+
+cat << EOT >/etc/audit/rules.d/audit.rules
+## First rule - delete all
+-D
+## Increase the buffers to survive stress events.
+## Make this bigger for busy systems
+-b 8192
+## Set failure mode to syslog
+-f 1
+## Ensure events that modify date and time information are collected
+-a always,exit -F arch=b64 -S adjtimex -S settimeofday -k time-change
+-a always,exit -F arch=b32 -S adjtimex -S settimeofday -S stime -k time-change
+-a always,exit -F arch=b64 -S clock_settime -k time-change
+-a always,exit -F arch=b32 -S clock_settime -k time-change
+-w /etc/localtime -p wa -k time-change
+## Ensure events that modify user/group information are collected
+-w /etc/group -p wa -k identity
+-w /etc/passwd -p wa -k identity
+-w /etc/gshadow -p wa -k identity
+-w /etc/shadow -p wa -k identity
+-w /etc/security/opasswd -p wa -k identity
+## Ensure events that modify the system's network environment are collected
+-a always,exit -F arch=b64 -S sethostname -S setdomainname -k system-locale
+-a always,exit -F arch=b32 -S sethostname -S setdomainname -k system-locale
+-w /etc/issue -p wa -k system-locale
+-w /etc/issue.net -p wa -k system-locale
+-w /etc/hosts -p wa -k system-locale
+-w /etc/sysconfig/network -p wa -k system-locale
+-w /etc/sysconfig/network-scripts/ -p wa -k system-locale
+## Ensure events that modify the system's Mandatory Access Controls are collected
+-w /etc/selinux/ -p wa -k MAC-policy
+-w /usr/share/selinux/ -p wa -k MAC-policy
+## Ensure login and logout events are collected
+-w /var/log/lastlog -p wa -k logins
+-w /var/run/faillock/ -p wa -k logins
+## Ensure session initiation information is collected
+-w /var/run/utmp -p wa -k session
+-w /var/log/wtmp -p wa -k logins
+-w /var/log/btmp -p wa -k logins
+## Ensure discretionary access control permission modification events are collected
+-a always,exit -F arch=b64 -S chmod -S fchmod -S fchmodat -F auid>=1000 -F auid!=4294967295 -k perm_mod
+-a always,exit -F arch=b32 -S chmod -S fchmod -S fchmodat -F auid>=1000 -F auid!=4294967295 -k perm_mod
+-a always,exit -F arch=b64 -S chown -S fchown -S fchownat -S lchown -F auid>=1000 -F auid!=4294967295 -k perm_mod
+-a always,exit -F arch=b32 -S chown -S fchown -S fchownat -S lchown -F auid>=1000 -F auid!=4294967295 -k perm_mod
+-a always,exit -F arch=b64 -S setxattr -S lsetxattr -S fsetxattr -S removexattr -S lremovexattr -S fremovexattr -F auid>=1000 -F auid!=4294967295
+-k perm_mod
+-a always,exit -F arch=b32 -S setxattr -S lsetxattr -S fsetxattr -S removexattr -S lremovexattr -S fremovexattr -F auid>=1000 -F auid!=4294967295
+-k perm_mod
+## Ensure unsuccessful unauthorized file access attempts are collected
+-a always,exit -F arch=b64 -S creat -S open -S openat -S truncate -S ftruncate -F exit=-EACCES -F auid>=1000 -F auid!=4294967295 -k access
+-a always,exit -F arch=b32 -S creat -S open -S openat -S truncate -S ftruncate -F exit=-EACCES -F auid>=1000 -F auid!=4294967295 -k access
+-a always,exit -F arch=b64 -S creat -S open -S openat -S truncate -S ftruncate -F exit=-EPERM -F auid>=1000 -F auid!=4294967295 -k access
+-a always,exit -F arch=b32 -S creat -S open -S openat -S truncate -S ftruncate -F exit=-EPERM -F auid>=1000 -F auid!=4294967295 -k access
+## Ensure successful file system mounts are collected
+-a always,exit -F arch=b64 -S mount -F auid>=1000 -F auid!=4294967295 -k mounts
+-a always,exit -F arch=b32 -S mount -F auid>=1000 -F auid!=4294967295 -k mounts
+## Ensure file deletion events by users are collected
+-a always,exit -F arch=b64 -S unlink -S unlinkat -S rename -S renameat -F auid>=1000 -F auid!=4294967295 -k delete
+-a always,exit -F arch=b32 -S unlink -S unlinkat -S rename -S renameat -F auid>=1000 -F auid!=4294967295 -k delete
+## Ensure changes to system administration scope (sudoers) is collected
+-w /etc/sudoers -p wa -k scope
+-w /etc/sudoers.d/ -p wa -k scope
+## Ensure system administrator actions (sudolog) are collected
+-w /var/log/sudo.log -p wa -k actions
+## Ensure kernel module loading and unloading is collected
+-w /sbin/insmod -p x -k modules
+-w /sbin/rmmod -p x -k modules
+-w /sbin/modprobe -p x -k modules
+-a always,exit -F arch=b64 -S init_module -S delete_module -k modules
+EOT
+/bin/chmod 600 /etc/audit/rules.d/audit.rules
+```
+
+### Configure EPEL repository, subscription access and update the system
+
+> Be sure to modify the Red Hat subscription username and password.
+
+```bash
+/usr/bin/dnf -y install https://dl.fedoraproject.org/pub/epel/epel-release-latest-8.noarch.rpm
+/usr/bin/dnf config-manager --disable epel
+
+/sbin/subscription-manager register --username=USER --password='PASSWORD'
+/sbin/subscription-manager subscribe --auto
+/usr/bin/dnf -y update
+```
+
+### Configure first boot script
+
+> Be sure to modify the IP addresses/host names.
+
+```bash
+/bin/echo -E "#!/bin/bash" > /root/runonce.sh
+/bin/echo -E '/bin/nmcli con del "Wired connection 1"' >> /root/runonce.sh
+/bin/echo -E '/bin/nmcli con add con-name eth0 ifname eth0 type ethernet ip4 192.168.1.10/24 gw4 192.168.1.1 ip6 fd00:0:0:0::63/64 gw6 fd00:0:0:0::1' >> /root/runonce.sh
+/bin/echo -E 'nmcli con mod eth0 ipv6.addresses "fd00:0:0:0::63/64"' >> /root/runonce.sh
+/bin/echo -E "/bin/nmcli networking off" >> /root/runonce.sh
+/bin/echo -E "/bin/nmcli networking on" >> /root/runonce.sh
+/bin/echo -E "/sbin/semanage port -a -t ssh_port_t -p tcp 5224" >> /root/runonce.sh
+/bin/echo -E "/usr/sbin/restorecon /etc/init.d/ossec" >> /root/runonce.sh
+/bin/echo -E "/usr/sbin/restorecon -R /var/ossec" >> /root/runonce.sh
+/bin/echo -E "/script/fw.sh" >> /root/runonce.sh
+/bin/echo -E "/usr/bin/fips-mode-setup --enable" >> /root/runonce.sh
+/bin/echo -E "/usr/bin/authselect create-profile custom-profile -b sssd --symlink-meta" >> /root/runonce.sh
+/bin/echo -E "/usr/bin/authselect select custom/custom-profile with-sudo with-faillock without-nullok" >> /root/runonce.sh
+/bin/echo -E "/bin/sed -i 's/deny=4 unlock_time=1200/deny=3 unlock_time=600' /etc/pam.d/system-auth" >> /root/runonce.sh
+/bin/echo -E "/bin/sed -i 's/deny=4 unlock_time=1200/deny=3 unlock_time=600' /etc/pam.d/password-auth" >> /root/runonce.sh
+/bin/echo -E "/bin/sed -i 's/use_authtok/use_authtok remember=5/' /etc/pam.d/system-auth" >> /root/runonce.sh
+/bin/echo -E "/bin/sed -i 's/use_authtok/use_authtok remember=5/' /etc/pam.d/password-auth" >> /root/runonce.sh
+/bin/echo -E "/bin/sed -i 's/#auth\t\trequired/auth\t\trequired/' /etc/pam.d/su" >> /root/runonce.sh
+/bin/echo -E "/bin/sed -i '2i \ auth [user_unknown=ignore success=ok ignore=ignore default=bad] pam_securetty.so' /etc/pam.d/login" >> /root/runonce.sh
+
+/bin/echo -E "/bin/sed -i '/runonce.sh/d' /etc/rc.local" >> /root/runonce.sh
+/bin/echo -E "/bin/sed -i '/runonce/d' /etc/rc.d/rc.local" >> /root/runonce.sh
+
+/bin/chmod 700 /root/runonce.sh
+/bin/echo -E "/root/runonce.sh" >> /etc/rc.local
+/bin/chmod 700 /etc/rc.d/rc.local
+```
+
+### Reboot
+
+```bash
+reboot
+```
