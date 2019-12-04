@@ -80,7 +80,6 @@ rndc-confgen -a -A hmac-sha256 -c /var/named/chroot/etc/rndc.key -r /dev/urandom
 
 Create the main named configuration file.
 
-<div class="content-box-yellow">
 Note for this named.conf configuration:
 <ul>
 <li>RFC 1918 bogon query access has been disabled (except 10.0.0.0/8- which is assumed to be "internal".</li>
@@ -90,7 +89,6 @@ Note for this named.conf configuration:
 <li>RRL (Response Rate Limiting) has been enabled.</li>
 <li>DNSSEC (Domain Name System Security Extensions) has been disabled.</li>
 </ul>
-</div>
 
 <div class="scroll-box"><pre>
 /bin/cat <<\EOT >/var/named/chroot/etc/named.conf
@@ -161,26 +159,22 @@ Build the root hints file.
 dig +bufsize=1200 +norec NS . @a.root-servers.net > /var/named/chroot/etc/named.root.hints
 </pre></div>
 
-Set the appropriate permissions and SELinux security context on all directories and files.
+Set the appropriate permissions and SELinux security context on all files and directories.
 
 <div class="scroll-box"><pre>
 chown -R root:named /var/named/chroot/.
 find /var/named/chroot/. -type f -print | xargs chmod u=rw,og=r
 find /var/named/chroot/. -type d -print | xargs chmod u=rwx,og=rx
 chmod o= /var/named/chroot/etc/*.conf
-
 chown root:root /var/named/chroot/var/
 chmod u=rwx,og=x /var/named/chroot/var/
 chown root:named /var/named/chroot/var/run/
 chmod ug=rwx,o=rx /var/named/chroot/var/run/
-
 chown root:named /var/named/chroot/var/log/
 chmod ug=rwx,o=rx /var/named/chroot/var/log/
 chmod ug=rwx,o=rx /var/named/chroot/var/log/*
-
 chown -R named:named /var/named/chroot/var/named/
 chmod -R ug=rwx,o=rx /var/named/chroot/var/named/
-
 restorecon -Rv /var/named/chroot/
 chcon -t var_run_t /var/named/chroot/var/run
 </pre></div>
