@@ -16,7 +16,7 @@ dnf -y install python36.x86_64
 
 Download and compile the BIND software.
 
-<div class="scroll-box">
+<div class="scroll-box"><pre>
 mkdir /var/src
 cd /var/src
 wget https://downloads.isc.org/isc/bind9/9.11.13/bind-9.11.13.tar.gz
@@ -25,7 +25,7 @@ cd bind-9.11.13
 ./configure --sbindir=/usr/sbin
 make
 make install
-</div>
+</pre></div>
 
 Create the named user and group.
 
