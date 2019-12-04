@@ -17,7 +17,7 @@ Begin with an automated install utilizing the following kickstart file.
 <li>Modify the DNS configration</li>
 </ul>
 
-<div class="scroll-box"><pre><code>
+<div class="scroll-box"><pre>
 %pre
 iotty=`tty`
 exec < $iotty > $iotty 2> $iotty
@@ -99,8 +99,6 @@ zlib-devel
 
 %post --log=/root/ks-post.log
 
-## Network
-
 /bin/touch /etc/NetworkManager/conf.d/10-globally-managed-devices.conf
 
 /bin/rm -f /etc/sysconfig/network-scripts/ifcfg-ens*
@@ -116,7 +114,7 @@ EOT
 %end
 
 reboot
-</code></pre></div>
+</pre></div>
 
 Configure the Chrony time service.
 
@@ -280,7 +278,7 @@ EOT
   &lt;rootkit_files&gt;/var/ossec/etc/shared/rootkit_files.txt&lt;/rootkit_files&gt; 
   &lt;rootkit_trojans&gt;/var/ossec/etc/shared/rootkit_trojans.txt&lt;/rootkit_trojans&gt; 
   &lt;system_audit&gt;/var/ossec/etc/shared/system_audit_rcl.txt&lt;/system_audit&gt; 
-  &lt;system_audit&gt;/var/ossec/etc/shared/cis_rhel7_linux_rcl.txt&lt;/system_audit&gt; 
+  &lt;system_audit&gt;/var/ossec/etc/shared/cis_rhel8_linux_rcl.txt&lt;/system_audit&gt; 
  &lt;/rootcheck&gt; 
  
  &lt;active-response&gt; 
