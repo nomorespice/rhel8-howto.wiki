@@ -1,11 +1,11 @@
 BIND (Berkeley Internet Name Domain), or named is the most widely used Domain Name System (DNS) software on the Internet. It can be configured to perform a variety of DNS roles, the two most common are authoritative and recursive modes. This procedure will guide you through the source compilation and installation process on a Red Hat Enterprise Linux 8 server.
 
-<div class="content-box-yellow">
+
 This document assumes that:
 - you installed the RHEL 8 x64 Operating System using <a href="https://localhost/how-to-install-rhel-8-from-kickstart">this guide</a>
 - you are performing these tasks as root
 - you are performing these tasks in order, as some tasks require others to be completed first
-</div>
+
 
 Install required software.
 
