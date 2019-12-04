@@ -350,7 +350,7 @@ Be sure to add any inbound access rules that are required.
 mkdir /script
 
 /bin/cat <<\EOT >/script/fw.sh
-#!/bin/bash
+/#!/bin/bash
 # fw.sh
 # Firewall Configuration Script
 #
