@@ -2,7 +2,7 @@ BIND (Berkeley Internet Name Domain), or named is the most widely used Domain Na
 
 
 This document assumes that:
-- you installed the RHEL 8 x64 Operating System using <a href="https://localhost/how-to-install-rhel-8-from-kickstart">this guide</a>
+- you installed the RHEL 8 x64 Operating System using <a href="https://github.com/nomorespice/rhel8-howto/wiki/How-to-install-RHEL-8-from-kickstart">this guide</a>
 - you are performing these tasks as root
 - you are performing these tasks in order, as some tasks require others to be completed first
 
