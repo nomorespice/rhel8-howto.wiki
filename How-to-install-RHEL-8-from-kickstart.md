@@ -116,7 +116,7 @@ EOT
 
 reboot
 ```
-### Configure the Chrony time service
+### Configure the Chrony service
 
 > Be sure to add your own NTP server IP address/host name.
 
@@ -126,7 +126,7 @@ reboot
 EOT
 ```
 
-## Configure the SNMP service
+### Configure the SNMP service
 
 > Be sure to modify the following to customize for your environment:
 > - Modify syslocation
