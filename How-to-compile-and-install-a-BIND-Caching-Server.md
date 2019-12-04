@@ -7,16 +7,16 @@ This document assumes that:
 - you are performing these tasks in order, as some tasks require others to be completed first
 
 
-Install required software.
+Install the required software.
 
 <div class="scroll-box"><pre>
-yum -y install openssl-devel.x86_64
-yum -y install python36.x86_64
+dnf -y install openssl-devel.x86_64
+dnf -y install python36.x86_64
 </pre></div>
 
 Download and compile the BIND software.
 
-<div class="scroll-box"><pre>
+<div class="scroll-box">
 mkdir /var/src
 cd /var/src
 wget https://downloads.isc.org/isc/bind9/9.11.13/bind-9.11.13.tar.gz
@@ -25,7 +25,7 @@ cd bind-9.11.13
 ./configure --sbindir=/usr/sbin
 make
 make install
-</pre></div>
+</div>
 
 Create the named user and group.
 
