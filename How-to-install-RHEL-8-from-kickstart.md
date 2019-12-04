@@ -1,4 +1,4 @@
-# How to install RHEL 8 from kickstart
+## How to install RHEL 8 from kickstart
 
 Red Hat Enterprise Linux 8 provides core operating system functions and capabilities for application infrastructure. This guide will walk you through the process of installing and securing a Red Hat Enterprise Linux 8 server.
 
@@ -7,7 +7,7 @@ Red Hat Enterprise Linux 8 provides core operating system functions and capabili
 > - you are performing these tasks as root
 > - you are performing these tasks in order, as some tasks require others to be completed first
 
-## Automate your server install utilizing the following kickstart file
+### Automate your server install utilizing the following kickstart file
 
 > **Be sure to modify the following to customize for your environment:**
 > - Modify the HTTP install IP/URL address
@@ -31,7 +31,6 @@ echo "network --hostname=$NAME" >> /tmp/networkhost.txt
 install
 text
 url --url=http://192.168.1.10/rhel8
-#url --url=http://192.168.1.10/mirror/rhel_8_x86_64
 lang en_US.UTF-8
 keyboard --vckeymap=us --xlayouts='us'
 network --device=eth0 --onboot=on --activate
@@ -117,7 +116,7 @@ EOT
 
 reboot
 ```
-## Configure the Chrony time service
+### Configure the Chrony time service
 
 > Be sure to add your own NTP server IP address/host name.
 
@@ -152,4 +151,49 @@ disk /var/log/audit 10000
 disk /var/tmp 10000
 dontLogTCPWrappersConnects yes
 rouser USERNAME
+EOT
+
+/bin/echo -E 'createUser USERNAME SHA "SHA-KEY" AES AES-KEY' >> /var/lib/net-snmp/snmpd.conf
+/bin/systemctl enable snmpd
+```
+
+### Configure the postfix mail service.
+
+> Be sure to modify the following to customize for your environment:
+> - Modify the relay host (if one exists)
+> - Add a valid email address to forward mail that is destined for the local root account
+
+```bash
+/bin/sed -i "/an.ip.add.ress/ a relayhost = [RELAY.EXAMPLE.COM]" /etc/postfix/main.cf
+/bin/sed -i "s/#header_checks/header_checks/g" /etc/postfix/main.cf
+/bin/echo -E "disable_vrfy_command = yes" >> /etc/postfix/main.cf
+/bin/echo -E "recipient_canonical_maps = hash:/etc/postfix/recipient_canonical" >> /etc/postfix/main.cf
+/bin/echo -E "root ADMIN@EXAMPLE.COM >> /etc/postfix/recipient_canonical
+/sbin/postmap hash:/etc/postfix/recipient_canonical
+/bin/systemctl enable postfix
+```
+
+### Configure the rsyslog service
+
+```bash
+/bin/sed -i "/#### RULES ####/ i # Disable rate-limiting" /etc/rsyslog.conf
+/bin/sed -i '/#### RULES ####/ i \$SystemLogRateLimitInterval 0' /etc/rsyslog.conf
+/bin/sed -i '/#### RULES ####/ i \$SystemLogRateLimitBurst 0' /etc/rsyslog.conf
+/bin/sed -i '/#### RULES ####/ i \$RepeatedMsgReduction off' /etc/rsyslog.conf
+/bin/sed -i '/#### RULES ####/ i #' /etc/rsyslog.conf
+```
+
+### Configure the journald service
+
+```bash
+/bin/sed -i 's/#ForwardToSyslog=no/ForwardToSyslog=yes/' /etc/systemd/journald.conf
+/bin/sed -i 's/#Compress=yes/Compress=yes/' /etc/systemd/journald.conf
+/bin/sed -i 's/#Storage=auto/Storage=persistent/' /etc/systemd/journald.conf
+```
+
+### Configure cron/at command access
+
+```bash
+/bin/echo "root" > /etc/cron.allow
+/bin/echo "root" > /etc/at.allow
 ```
