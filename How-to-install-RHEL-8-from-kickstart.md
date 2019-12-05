@@ -1,4 +1,4 @@
-Red Hat Enterprise Linux 8 provides core operating system functions and capabilities for application infrastructure. This guide will walk you through the process of installing and securing a Red Hat Enterprise Linux 8 server.
+Red Hat Enterprise Linux 8 provides core operating system functions and capabilities for application infrastructure. This guide will walk you through the process of installing and securing a Red Hat Enterprise Linux 8 server according to the CIS benchmark version 1.0.0.
 
 > This document assumes that:
 > - you are installing the RHEL 8 x64 Operating System
@@ -130,7 +130,7 @@ reboot
 > - Add a valid syscontact
 > - Add appropriate disk mounts to monitor
 > - Modify the SNMP username
-> - Modify the SHA and AES keys
+> - Modify the SHA hash and AES keys
 
 ```bash
 /bin/mv /etc/snmp/snmpd.conf /etc/snmp/snmpd.conf.orig
@@ -150,7 +150,7 @@ dontLogTCPWrappersConnects yes
 rouser USERNAME
 EOT
 
-/bin/echo -E 'createUser USERNAME SHA "SHA-KEY" AES AES-KEY' >> /var/lib/net-snmp/snmpd.conf
+/bin/echo -E 'createUser USERNAME SHA "SHA-HASH" AES AES-KEY' >> /var/lib/net-snmp/snmpd.conf
 /bin/systemctl enable snmpd
 ```
 
