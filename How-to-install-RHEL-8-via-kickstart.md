@@ -11,6 +11,7 @@ Red Hat Enterprise Linux 8 provides core operating system functions and capabili
 > - Modify the HTTP install IP/URL address
 > - Add an encrypted root password
 > - Modify the initial username and encrypted password
+> - Modify the timezone
 > - Set the appropriate partition sizes for the disk mounts
 > - Add any required initial RPM packages
 > - Modify the domain resolultion information
