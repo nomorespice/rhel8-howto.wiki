@@ -7,7 +7,7 @@ Red Hat Enterprise Linux 8 provides core operating system functions and capabili
 
 ### Automate your server install utilizing the following kickstart file
 
-> **Be sure to modify the following to customize for your environment:**
+> Be sure to modify the following to customize for your environment:
 > - Modify the HTTP install IP/URL address
 > - Add an encrypted root password
 > - Modify the initial username and encrypted password
