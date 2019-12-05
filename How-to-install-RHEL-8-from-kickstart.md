@@ -197,6 +197,8 @@ EOT
 
 ### Configure the sshd service
 
+> - Modify the sshd port and address family as required
+
 ```bash
 /bin/sed -i "s/#AddressFamily any/AddressFamily inet6/" /etc/ssh/sshd_config
 /bin/sed -i "s/#Port 22/Port 5224/" /etc/ssh/sshd_config
@@ -213,7 +215,7 @@ EOT
 
 ### Install the OSSEC HIDS client
 
-> Be sure to modify the OSSEC server IP address.
+> Be sure to modify the OSSEC server IP address and install type
 
 ```bash
 /bin/mkdir /var/src
@@ -332,7 +334,7 @@ EOT
 
 ### Configure the NFTables firewall
 
-> Be sure to add any inbound access rules that are required.
+> Be sure to add any inbound access rules that are required (ie- ssh).
 
 ```bash
 /bin/systemctl stop firewalld
@@ -435,7 +437,7 @@ net.ipv6.conf.all.disable_ipv6=0
 net.ipv6.conf.default.disable_ipv6=0
 net.ipv6.conf.lo.disable_ipv6=0
 EOT
-/sbin/tuned-adm profile doit_vm
+/sbin/tuned-adm profile system_vm
 ```
 
 ### Configure the system banners
