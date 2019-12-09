@@ -332,7 +332,7 @@ chmod 700 /script/snort_update.sh
 
 ### Add the Snort rule update script to cron
 
-> Modify the time that Snort updates
+> Modify the time that the Snort rules update via PulledPork
 
 ```bash
 crontab -l | { cat; echo "0 0 * * 1-5 /script/snort_update.sh >/dev/null 2>&1"; } | crontab -
