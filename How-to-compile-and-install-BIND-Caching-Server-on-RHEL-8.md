@@ -8,8 +8,8 @@ BIND (Berkeley Internet Name Domain), or named is the most widely used Domain Na
 ### Install required software
 
 ```bash
-yum -y install openssl-devel.x86_64
-yum -y install python36.x86_64
+dnf -y install openssl-devel.x86_64
+dnf -y install python36.x86_64
 ```
 
 ### Download and compile the BIND software
