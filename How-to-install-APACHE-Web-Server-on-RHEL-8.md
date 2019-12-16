@@ -21,7 +21,7 @@ systemctl enable --now mariadb
 mysql_secure_installation
 ```
 
-#### Optional - install PHP-fpm
+#### Optional - Install PHP-fpm
 
 ```bash
 dnf -y install php php-fpm php-mysqlnd php-opcache php-gd php-xml php-mbstring
