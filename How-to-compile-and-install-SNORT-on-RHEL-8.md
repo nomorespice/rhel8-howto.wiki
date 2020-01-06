@@ -312,7 +312,7 @@ mkdir /script
 #
 # Command Variables
 CONF=/etc/snort/pulledpork/pulledpork.conf
-LOGDIR=/etc/snort/log
+LOGDIR=/var/log/snort
 PULL=/usr/local/bin/pulledpork.pl
 SYSTEMCTL=/bin/systemctl
 #
