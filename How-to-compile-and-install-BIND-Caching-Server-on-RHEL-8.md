@@ -19,10 +19,10 @@ dnf -y install python36.x86_64
 ```bash
 mkdir /var/src
 cd /var/src
-wget https://downloads.isc.org/isc/bind9/9.11.13/bind-9.11.13.tar.gz
-tar -zxvf bind-9.11.13.tar.gz
-cd bind-9.11.13
-./configure --sbindir=/usr/sbin
+wget https://downloads.isc.org/isc/bind9/9.11.14/bind-9.11.14.tar.gz
+tar -zxvf bind-9.11.14.tar.gz
+cd bind-9.11.14
+./configure --sbindir=/usr/sbin --without-python
 make
 make install
 ```
