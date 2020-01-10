@@ -98,15 +98,16 @@ restorecon -R -v /var/run/snort/
 module my-snort 1.0;
 
 require {
-	type snort_t;
-	class packet_socket map;
+type snort_t;
+class capability dac_override;
+class packet_socket map;
         class capability sys_admin;
 }
 
 #============= snort_t ==============
 allow snort_t self:packet_socket map;
 allow snort_t self:capability sys_admin;
-EOT
+allow snort_t self:capability dac_override;
 
 checkmodule -M -m -o /var/src/my-snort.mod /var/src/my-snort.te
 semodule_package -o /var/src/my-snort.pp -m /var/src/my-snort.mod
