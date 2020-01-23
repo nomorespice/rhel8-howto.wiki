@@ -8,7 +8,7 @@ The Apache HTTP Server ("httpd") was launched in 1995 and it has been the most p
 ### Add and disable the EPEL repository and install required software
 
 ```bash
-yum -y install https://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm
+dnf -y install https://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm
 yum-config-manager --disable epel
 dnf -y install httpd httpd-tools mod_ssl mod_security openssl
 ```
@@ -136,7 +136,9 @@ SSLSessionCache shmcb:/run/httpd/sslcache(512000)
 SSLSessionCacheTimeout 300 
 SSLRandomSeed startup file:/dev/urandom 256 
 SSLRandomSeed connect builtin 
-SSLCryptoDevice builtin 
+SSLCryptoDevice builtin
+SSLUseStapling On
+SSLStaplingCache "shmcb:logs/ssl_stapling(32768)"
 <VirtualHost _default_:443> 
 ServerName HOSTANME:443 
 ErrorLog logs/ssl_error_log 
