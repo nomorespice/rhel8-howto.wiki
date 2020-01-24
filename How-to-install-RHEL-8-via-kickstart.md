@@ -49,7 +49,7 @@ part /boot --fstype="xfs" --ondisk=sda --size=500
 part /tmp --fstype="xfs" --ondisk=sda --size=2000 --fsoptions="nodev,noexec,nosuid"
 part /home --fstype="xfs" --ondisk=sda --size=5000 --fsoptions="nodev"
 part /var --fstype="xfs" --ondisk=sda --size=10000 --fsoptions="nodev"
-part /var/tmp --fstype="xfs" --ondisk=sda --size=2000 --fsoptions="nodev,noexec,nosuid"
+part /var/tmp --fstype="xfs" --ondisk=sda --size=2000 --fsoptions="nodev"
 part /var/log --fstype="xfs" --ondisk=sda --size=5000 --fsoptions="nodev,noexec,nosuid"
 part /var/log/audit --fstype="xfs" --ondisk=sda --size=5000 --fsoptions="nodev,noexec,nosuid"
 part / --fstype="xfs" --ondisk=sda --grow --size=200
