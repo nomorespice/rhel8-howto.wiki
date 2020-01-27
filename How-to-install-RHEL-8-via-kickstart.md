@@ -46,10 +46,10 @@ bootloader --location=mbr --boot-drive=sda --append="net.ifnames=0 biosdevname=0
 clearpart --none --initlabel
 part swap --fstype="swap" --ondisk=sda --size=2000
 part /boot --fstype="xfs" --ondisk=sda --size=500
-part /tmp --fstype="xfs" --ondisk=sda --size=2000 --fsoptions="nodev,noexec,nosuid"
+part /tmp --fstype="xfs" --ondisk=sda --size=2000 --fsoptions="nodev"
 part /home --fstype="xfs" --ondisk=sda --size=5000 --fsoptions="nodev"
 part /var --fstype="xfs" --ondisk=sda --size=10000 --fsoptions="nodev"
-part /var/tmp --fstype="xfs" --ondisk=sda --size=2000 --fsoptions="nodev"
+part /var/tmp --fstype="xfs" --ondisk=sda --size=2000 --fsoptions="nodev,noexec,nosuid"
 part /var/log --fstype="xfs" --ondisk=sda --size=5000 --fsoptions="nodev,noexec,nosuid"
 part /var/log/audit --fstype="xfs" --ondisk=sda --size=5000 --fsoptions="nodev,noexec,nosuid"
 part / --fstype="xfs" --ondisk=sda --grow --size=200
