@@ -132,7 +132,6 @@ chmod 755 /usr/local/bin/pulledpork.pl
 ```bash
 /bin/cat << EOT >/etc/snort/pulledpork/pulledpork.conf
 rule_url=https://www.snort.org/rules/|snortrules-snapshot-29151.tar.gz|OINKCODE
-rule_url=https://www.snort.org/reg-rules/|opensource.gz|OINKCODE
 rule_url=http://talosintel.com/feeds/ip-filter.blf|IPBLACKLIST|open
 rule_url=https://rules.emergingthreats.net/|emerging.rules.tar.gz|open
 #
