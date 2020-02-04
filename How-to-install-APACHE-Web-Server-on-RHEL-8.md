@@ -8,7 +8,7 @@ The Apache HTTP Server ("httpd") was launched in 1995 and it has been the most p
 ### Add and disable the EPEL repository and install required software
 
 ```bash
-dnf -y install https://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm
+dnf -y install https://dl.fedoraproject.org/pub/epel/epel-release-latest-8.noarch.rpm
 yum-config-manager --disable epel
 dnf -y install httpd httpd-tools mod_ssl mod_security openssl
 ```
