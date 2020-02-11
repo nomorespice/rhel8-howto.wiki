@@ -221,7 +221,11 @@ EOT
 
 ```bash
 setsebool -P httpd_execmem 1
+setsebool -P httpd_unified 1
+setsebool -P httpd_use_nfs 1
+
 chown apache:apache /var/www/html -R
 restorecon -Rv /var/www/html
+
 systemctl enable --now httpd
 ```
