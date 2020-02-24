@@ -165,7 +165,7 @@ CustomLog logs/ssl_request_log \
 EOT
 ```
 
-### Install the cerbot software package to download the Let's Encypt SSL certificate
+### Install the certbot software package to download the Let's Encypt SSL certificate
 
 > This process requires a TXT resource record be created in your hosted DNS domain
 > - Be sure to replace HOSTNAME.EXAMPLE.COM with your host FQDN
