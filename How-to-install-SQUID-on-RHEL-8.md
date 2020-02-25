@@ -40,7 +40,6 @@ refresh_pattern .               0       20%     4320
 acl internal src 192.168.1.0/24
 http_access allow internal
 http_access deny all
-acl all src 0.0.0.0/0.0.0.0
 always_direct allow all
 cache deny all
 ident_lookup_access deny all
