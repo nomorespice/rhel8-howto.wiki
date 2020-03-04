@@ -684,9 +684,9 @@ EOT
 /bin/echo -E "/script/fw.sh" >> /root/runonce.sh
 /bin/echo -E "/usr/bin/fips-mode-setup --enable" >> /root/runonce.sh
 /bin/echo -E "/usr/bin/authselect create-profile custom-profile -b sssd --symlink-meta" >> /root/runonce.sh
-/bin/echo -E "/usr/bin/authselect select custom/custom-profile with-sudo with-faillock without-nullok" >> /root/runonce.sh
-/bin/echo -E "/bin/sed -i 's/deny=4 unlock_time=1200/deny=3 unlock_time=600' /etc/pam.d/system-auth" >> /root/runonce.sh
-/bin/echo -E "/bin/sed -i 's/deny=4 unlock_time=1200/deny=3 unlock_time=600' /etc/pam.d/password-auth" >> /root/runonce.sh
+/bin/echo -E "/usr/bin/authselect select custom/custom-profile --force with-sudo with-faillock without-nullok" >> /root/runonce.sh
+/bin/echo -E "/bin/sed -i 's/deny=4 unlock_time=1200/deny=3 unlock_time=600/' /etc/pam.d/system-auth" >> /root/runonce.sh
+/bin/echo -E "/bin/sed -i 's/deny=4 unlock_time=1200/deny=3 unlock_time=600/' /etc/pam.d/password-auth" >> /root/runonce.sh
 /bin/echo -E "/bin/sed -i 's/use_authtok/use_authtok remember=5/' /etc/pam.d/system-auth" >> /root/runonce.sh
 /bin/echo -E "/bin/sed -i 's/use_authtok/use_authtok remember=5/' /etc/pam.d/password-auth" >> /root/runonce.sh
 /bin/echo -E "/bin/sed -i 's/#auth\t\trequired/auth\t\trequired/' /etc/pam.d/su" >> /root/runonce.sh
