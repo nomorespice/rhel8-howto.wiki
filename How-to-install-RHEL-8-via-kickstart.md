@@ -123,6 +123,7 @@ reboot
 /bin/sed -i '1,3d' /etc/chrony.conf
 /bin/sed -i '1s/^/server 192.168.1.2 iburst \n/' /etc/chrony.conf
 ```
+/bin/systemctl enable chronyd
 
 ### Configure the SNMP service
 
