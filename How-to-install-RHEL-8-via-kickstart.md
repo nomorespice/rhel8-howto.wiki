@@ -364,8 +364,8 @@ $NFT add chain inet filter INPUT { type filter hook input priority 0\; policy dr
 $NFT add chain inet filter FORWARD { type filter hook forward priority 0\; policy drop \; }
 $NFT add chain inet filter OUTPUT { type filter hook output priority 0\; policy drop \; }
 #
-$NFT add rule inet filter INPUT ct state invalid drop
 $NFT add rule inet filter INPUT ct state related,established accept
+$NFT add rule inet filter INPUT ct state invalid drop
 $NFT add rule inet filter INPUT iif lo accept
 $NFT add rule inet filter INPUT iif lo ip6 saddr ::1 accept
 $NFT add rule inet filter INPUT meta l4proto ipv6-icmp ip6 saddr fe80::/10 accept
