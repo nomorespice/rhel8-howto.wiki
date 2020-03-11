@@ -175,9 +175,10 @@ EOT
 ### Configure the rsyslog service
 
 ```bash
+/bin/sed -i 's/SysSock.Use="off")/SysSock.Use="off" /g' /etc/rsyslog.conf
+/bin/sed -i '/SysSock.Use=/ a\       SysSock.RateLimit.Interval="0"' /etc/rsyslog.conf
+/bin/sed -i '/SysSock.RateLimit/ a\       SysSock.RateLimit.Burst="0")' /etc/rsyslog.conf
 /bin/sed -i "/#### RULES ####/ i # Disable rate-limiting" /etc/rsyslog.conf
-/bin/sed -i '/#### RULES ####/ i \$SystemLogRateLimitInterval 0' /etc/rsyslog.conf
-/bin/sed -i '/#### RULES ####/ i \$SystemLogRateLimitBurst 0' /etc/rsyslog.conf
 /bin/sed -i '/#### RULES ####/ i \$RepeatedMsgReduction off' /etc/rsyslog.conf
 /bin/sed -i '/#### RULES ####/ i #' /etc/rsyslog.conf
 ```
