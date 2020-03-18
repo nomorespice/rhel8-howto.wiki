@@ -192,12 +192,8 @@ certbot certonly --manual -d HOSTNAME.EXAMPLE.COM --preferred-challenges dns
 /bin/sed -i 's/LoadModule userdir_module/#LoadModule userdir_module/g' /etc/httpd/conf.modules.d/00-base.conf
 /bin/sed -i 's/LoadModule info_module/#LoadModule info_module/g' /etc/httpd/conf.modules.d/00-base.conf
 /bin/sed -i 's/LoadModule proxy/#LoadModule proxy/g' /etc/httpd/conf.modules.d/10-proxy_h2.conf
-
+/bin/sed -i 's/LoadModule proxy/#LoadModule proxy/g' /etc/httpd/conf.modules.d/00-proxy.conf
 mv /etc/httpd/conf.modules.d/00-proxy.conf /etc/httpd/conf.modules.d/00-proxy.conf.orig
-/bin/cat <<\EOT > /etc/httpd/conf.modules.d/00-proxy.conf
-LoadModule proxy_module modules/mod_proxy.so
-LoadModule proxy_fcgi_module modules/mod_proxy_fcgi.so
-EOT
 ```
 
 ### Disable Options directive in /etc/httpd/conf.d/userdir.conf
