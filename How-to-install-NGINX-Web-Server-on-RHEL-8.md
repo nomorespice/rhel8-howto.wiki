@@ -8,7 +8,7 @@ Nginx is a web server which can also be used as a reverse proxy, load balancer, 
 ### Add and disable the EPEL repository and install required software
 
 ```bash
-dnf -y install https://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm
+dnf -y install https://dl.fedoraproject.org/pub/epel/epel-release-latest-8.noarch.rpm
 yum-config-manager --disable epel
 dnf -y install nginx
 ```
