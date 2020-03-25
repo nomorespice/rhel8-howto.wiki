@@ -140,7 +140,7 @@ SSLCryptoDevice builtin
 SSLUseStapling On
 SSLStaplingCache "shmcb:logs/ssl_stapling(32768)"
 <VirtualHost _default_:443> 
-ServerName HOSTANME:443 
+ServerName HOSTNAME:443 
 ErrorLog logs/ssl_error_log 
 TransferLog logs/ssl_access_log 
 LogLevel warn 
