@@ -145,10 +145,10 @@ ServerName HOSTNAME:443
 ErrorLog logs/ssl_error_log 
 TransferLog logs/ssl_access_log 
 LogLevel warn 
-SSLInsecureRenegotiation off 
-SSLCompression off 
+SSLInsecureRenegotiation Off 
+SSLCompression Off 
 Header always set Strict-Transport-Security "max-age=600" 
-SSLEngine on 
+SSLEngine On 
 SSLProtocol -ALL +TLSv1.2 
 SSLHonorCipherOrder On 
 SSLCipherSuite ALL:!EXP:!NULL:!LOW:!SSLv2:!MD5:!RC4:!aNULL:!3DES:!IDEA 
