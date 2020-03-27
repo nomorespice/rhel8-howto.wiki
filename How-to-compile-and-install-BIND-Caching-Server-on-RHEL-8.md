@@ -22,7 +22,7 @@ cd /var/src
 wget https://ftp.isc.org/isc/bind9/cur/9.11/bind-9.11.17.tar.gz
 tar -zxvf bind-9.11.17.tar.gz
 cd bind-9.11.17
-./configure --sbindir=/usr/sbin --without-python
+./configure --sbindir=/usr/sbin
 make
 make install
 ```
