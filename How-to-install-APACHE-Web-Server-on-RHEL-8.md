@@ -139,6 +139,7 @@ SSLRandomSeed connect builtin
 SSLCryptoDevice builtin
 SSLUseStapling On
 SSLStaplingCache "shmcb:logs/ssl_stapling(32768)"
+Protocols h2 http/1.1
 <VirtualHost _default_:443> 
 ServerName HOSTNAME:443 
 ErrorLog logs/ssl_error_log 
