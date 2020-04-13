@@ -9,14 +9,13 @@ Snort is an open-source, free and lightweight network intrusion detection system
 
 ```bash
 subscription-manager repos --enable=codeready-builder-for-rhel-8-x86_64-rpms
-dnf -y install bison flex libpcap-devel pcre-devel openssl-devel libdnet-devel libtirpc-devel nghttp2 libnghttp2-devel
+dnf -y install bison flex libpcap-devel pcre-devel openssl-devel libdnet-devel libtirpc-devel libtool nghttp2 libnghttp2-devel
 mkdir /var/src
 ```
 
 ### Download, compile and install the Snort Data Aquisition Library (DAQ)
 
 ```bash
-yum -y install libtool
 cd /var/src
 wget https://snort.org/downloads/snort/daq-2.0.7.tar.gz
 tar zxvf daq-2.0.7.tar.gz
