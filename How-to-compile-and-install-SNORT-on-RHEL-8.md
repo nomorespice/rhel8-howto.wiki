@@ -16,10 +16,12 @@ mkdir /var/src
 ### Download, compile and install the Snort Data Aquisition Library (DAQ)
 
 ```bash
+yum -y install libtool
 cd /var/src
-wget https://snort.org/downloads/snort/daq-2.0.6.tar.gz
-tar zxvf daq-2.0.6.tar.gz
-cd daq-2.0.6
+wget https://snort.org/downloads/snort/daq-2.0.7.tar.gz
+tar zxvf daq-2.0.7.tar.gz
+cd daq-2.0.7
+autoreconf -f -i
 ./configure
 make
 make install
@@ -49,10 +51,10 @@ EOT
 > Be sure to verify the current version of Snort and modify this section accordingly.
 
 ```bash
-cd /var/src                 
-wget -q https://snort.org/downloads/snort/snort-2.9.15.1.tar.gz
-tar -zxvf snort-2.9.15.1.tar.gz
-cd snort-2.9.15.1
+cd /var/src
+wget https://snort.org/downloads/snort/snort-2.9.16.tar.gz
+tar -zxvf snort-2.9.16.tar.gz 
+cd snort-2.9.16
 ./configure --enable-sourcefire
 make
 make install
