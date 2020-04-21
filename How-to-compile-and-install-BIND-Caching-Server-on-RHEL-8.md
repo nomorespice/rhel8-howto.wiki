@@ -5,7 +5,7 @@ BIND (Berkeley Internet Name Domain), or named is the most widely used Domain Na
 > - you are performing these tasks as root
 > - you are performing these tasks in order, as some tasks require others to be completed first
 
-### Disable FIPS mode (if enabled)
+### Disable FIPS mode (if enabled) because named wont compile the python modules
 
 ```bash
 fips-mode-setup --disable
@@ -26,9 +26,9 @@ dnf -y install python36.x86_64
 ```bash
 mkdir /var/src
 cd /var/src
-wget https://ftp.isc.org/isc/bind9/cur/9.11/bind-9.11.17.tar.gz
-tar -zxvf bind-9.11.17.tar.gz
-cd bind-9.11.17
+wget https://ftp.isc.org/isc/bind9/cur/9.11/bind-9.11.18.tar.gz
+tar -zxvf bind-9.11.18.tar.gz
+cd bind-9.11.18
 ./configure --sbindir=/usr/sbin
 make
 make install
