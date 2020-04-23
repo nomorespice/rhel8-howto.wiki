@@ -5,7 +5,7 @@ BIND (Berkeley Internet Name Domain), or named is the most widely used Domain Na
 > - you are performing these tasks as root
 > - you are performing these tasks in order, as some tasks require others to be completed first
 
-### Disable FIPS mode (if enabled) because named wont compile the python modules
+### Disable FIPS mode (if enabled) because the python modules wont compile
 
 ```bash
 fips-mode-setup --disable
