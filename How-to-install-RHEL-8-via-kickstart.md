@@ -224,9 +224,9 @@ EOT
 
 ```bash
 /bin/mkdir /var/src
-/bin/wget -q https://github.com/ossec/ossec-hids/archive/3.3.0.tar.gz -O /var/src/ossec-hids-3.3.0.tar.gz
-/bin/tar -zxvf /var/src/ossec-hids-3.3.0.tar.gz -C /var/src
-/bin/cat <<\EOT >/var/src/ossec-hids-3.3.0/etc/preloaded-vars.conf
+/bin/wget -q https://github.com/ossec/ossec-hids/archive/3.6.0.tar.gz -O /var/src/ossec-hids-3.6.0.tar.gz
+/bin/tar -zxvf /var/src/ossec-hids-3.6.0.tar.gz -C /var/src
+/bin/cat <<\EOT >/var/src/ossec-hids-3.6.0/etc/preloaded-vars.conf
 USER_NO_STOP="y"
 USER_INSTALL_TYPE="agent"
 USER_DIR="/var/ossec"
