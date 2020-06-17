@@ -268,6 +268,7 @@ EOT
 > Modify this file if you are listening on something other than interface eth0
 
 ```bash
+/bin/cat << EOT >/usr/lib/systemd/system/snort.service
 [Unit]
 Description=Snort NIDS Daemon
 After=syslog.target network.target
