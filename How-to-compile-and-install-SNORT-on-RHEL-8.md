@@ -275,10 +275,10 @@ After=syslog.target network.target
 
 [Service]
 Type=simple
-ExecStart=/usr/sbin/snort -q -i eth0 -c /etc/snort/snort.conf -F /etc/snort/filter.bpf -u snort -g snort --pid-path /var/run/snort --no-interface-pidfile --nolock-pidfile
+ExecStart=/usr/sbin/snort -i eth0 -c /etc/snort/snort.conf -F /etc/snort/filter.bpf -u snort -g snort --pid-path /var/log/snort --no-interface-pidfile --nolock-pidfile
 ExecStop=/bin/kill -9 $MAINPID
 PrivateTmp=true
-PidFile=/var/run/snort/snort.pid
+PidFile=/var/log/snort/snort.pid
 
 [Install]
 WantedBy=multi-user.target
