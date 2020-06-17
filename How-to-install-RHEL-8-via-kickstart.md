@@ -168,7 +168,7 @@ EOT
 /bin/echo -E "disable_vrfy_command = yes" >> /etc/postfix/main.cf
 /bin/echo -E "smtp_tls_fingerprint_digest = sha256" >> /etc/postfix/main.cf
 /bin/echo -E "recipient_canonical_maps = hash:/etc/postfix/recipient_canonical" >> /etc/postfix/main.cf
-/bin/echo -E "root ADMIN@EXAMPLE.COM >> /etc/postfix/recipient_canonical
+/bin/echo -E "root ADMIN@EXAMPLE.COM" >> /etc/postfix/recipient_canonical
 /sbin/postmap hash:/etc/postfix/recipient_canonical
 /bin/systemctl enable postfix
 ```
