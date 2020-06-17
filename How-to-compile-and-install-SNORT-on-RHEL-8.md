@@ -194,6 +194,7 @@ EOT
 # LOCAL RULES
 # ------------
 #
+EOT
 ```
 
 ### Build the capture filter file.
