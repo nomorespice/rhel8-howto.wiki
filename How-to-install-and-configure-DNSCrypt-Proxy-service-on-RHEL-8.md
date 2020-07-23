@@ -1,0 +1,32 @@
+DNSCrypt Proxy is a flexible DNS proxy, with support for modern encrypted DNS protocols. This procedure will guide you through the installation and configuration of Google Authenticator on a Red Hat Enterprise Linux 8 server.
+
+> This document assumes that:
+> - you installed the RHEL 8 x64 Operating System according to [How to install RHEL 8 via kickstart](https://github.com/nomorespice/rhel8-howto/wiki/How-to-install-RHEL-8-via-kickstart)
+> - you are performing these tasks as root
+> - you are performing these tasks in order, as some tasks require others to be completed first
+
+### Install required software
+
+```bash
+yum --enablerepo=epel install dnscrypt-proxy
+```
+
+### Configure DNSCrypt Proxy service
+
+> Disable the socket requirement for the service
+
+```bash
+/bin/sed -i "s/Requires=dnscrypt-proxy.socket/#Requires=dnscrypt-proxy.socket/" /usr/lib/systemd/system/dnscrypt-proxy.service
+/bin/sed -i "s/Also=dnscrypt-proxy.socket/#Also=dnscrypt-proxy.socket/" /usr/lib/systemd/system/dnscrypt-proxy.service
+```
+> Setup the servcice to listen on port 8053
+
+```bash
+/bin/sed -i "/listen_addresses/ a listen_addresses = ['127.0.0.1:8053', '[::1]:8053']" /etc/dnscrypt-proxy/dnscrypt-proxy.toml
+```
+
+> Enable and start the DNSCrypt service
+
+```bash
+systemctl enable dnscrypt-proxy --now
+```
