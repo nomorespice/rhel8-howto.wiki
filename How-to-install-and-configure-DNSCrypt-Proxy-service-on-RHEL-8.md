@@ -1,4 +1,4 @@
-DNSCrypt Proxy is a flexible DNS proxy, with support for modern encrypted DNS protocols. This procedure will guide you through the installation and configuration of Google Authenticator on a Red Hat Enterprise Linux 8 server.
+DNSCrypt Proxy is a flexible DNS proxy, with support for modern encrypted DNS protocols. This procedure will guide you through the installation and configuration of DNSCrypt Proxy on a Red Hat Enterprise Linux 8 server.
 
 > This document assumes that:
 > - you installed the RHEL 8 x64 Operating System according to [How to install RHEL 8 via kickstart](https://github.com/nomorespice/rhel8-howto/wiki/How-to-install-RHEL-8-via-kickstart)
