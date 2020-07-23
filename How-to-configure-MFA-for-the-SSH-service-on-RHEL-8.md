@@ -8,7 +8,7 @@ This procedure will guide you through the installation and configuration of Goog
 ### Install required software
 
 ```bash
-dnf --enablerepo=epel install google-authenticator qrencode
+dnf -y --enablerepo=epel install google-authenticator qrencode
 ```
 
 ### Configure PAM
