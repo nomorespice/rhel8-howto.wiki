@@ -19,7 +19,7 @@ yum --enablerepo=epel install dnscrypt-proxy
 /bin/sed -i "s/Requires=dnscrypt-proxy.socket/#Requires=dnscrypt-proxy.socket/" /usr/lib/systemd/system/dnscrypt-proxy.service
 /bin/sed -i "s/Also=dnscrypt-proxy.socket/#Also=dnscrypt-proxy.socket/" /usr/lib/systemd/system/dnscrypt-proxy.service
 ```
-> Setup the servcice to listen on port 8053
+> Setup the service to listen on port 8053
 
 ```bash
 /bin/sed -i "/listen_addresses/ a listen_addresses = ['127.0.0.1:8053', '[::1]:8053']" /etc/dnscrypt-proxy/dnscrypt-proxy.toml
