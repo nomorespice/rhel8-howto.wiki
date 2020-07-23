@@ -15,6 +15,15 @@ yum --enablerepo=epel install dnscrypt-proxy
 
 > Disable the socket requirement for the service
 
+### Optional - Configure named (BIND) to forward requests to the DNSCrypt Proxy service
+
+> Add the following forward statements to the global options in named.conf
+
+```bash
+  forwarders { 127.0.0.1 port 8053; };
+  forward only;
+```
+
 ```bash
 /bin/sed -i "s/Requires=dnscrypt-proxy.socket/#Requires=dnscrypt-proxy.socket/" /usr/lib/systemd/system/dnscrypt-proxy.service
 /bin/sed -i "s/Also=dnscrypt-proxy.socket/#Also=dnscrypt-proxy.socket/" /usr/lib/systemd/system/dnscrypt-proxy.service
