@@ -23,6 +23,8 @@ EOT
 
 ### Create the access file to bypass MFA
 
+> Be sure to enter your local network
+
 ```bash
 /bin/cat <<\EOT >/etc/security/access-local.conf
 # only allow from local IP range
