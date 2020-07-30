@@ -15,6 +15,17 @@ dnf -y --enablerepo=epel install wireguard-dkms wireguard-tools
 
 ### Configure Wireguard
 
+> Be sure to replace KEY in /etc/wireguard/wg0.conf with the contents of /etc/wireguard/privatekey
 ```bash
-wg genkey | sudo tee /etc/wireguard/privatekey | wg pubkey | sudo tee /etc/wireguard/publickey
+wg genkey | tee /etc/wireguard/privatekey | wg pubkey | tee /etc/wireguard/publickey
+
+
+/bin/cat <<\EOT >/etc/wireguard/wg0.conf
+[Interface]
+Address = 192.168.99.1/24
+SaveConfig = true
+ListenPort = 31337
+PrivateKey = KEY
+EOT
+
 ```
