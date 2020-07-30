@@ -34,3 +34,11 @@ chmod 600 /etc/wireguard/{privatekey,wg0.conf,client.psk}
 
 systemctl enable wg-quick@wg0
 ```
+
+### Add Peer
+
+> Be sure to replace PEER_PUBLIC_KEY in with the peer node public key, also ensure IP address is correct.
+
+```bash
+wg set wg0 peer PEER_PUBLIC_KEY preshared-key /etc/wireguard/client.psk allowed-ips 192.168.99.2
+```
