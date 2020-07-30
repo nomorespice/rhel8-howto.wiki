@@ -19,7 +19,6 @@ dnf -y --enablerepo=epel install wireguard-dkms wireguard-tools
 ```bash
 wg genkey | tee /etc/wireguard/privatekey | wg pubkey | tee /etc/wireguard/publickey
 
-
 /bin/cat <<\EOT >/etc/wireguard/wg0.conf
 [Interface]
 Address = 192.168.99.1/24
