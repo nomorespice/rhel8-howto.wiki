@@ -15,4 +15,6 @@ dnf -y --enablerepo=epel install wireguard-dkms wireguard-tools
 
 ### Configure Wireguard
 
-> Enable Wireguard
+```bash
+wg genkey | sudo tee /etc/wireguard/privatekey | wg pubkey | sudo tee /etc/wireguard/publickey
+```
