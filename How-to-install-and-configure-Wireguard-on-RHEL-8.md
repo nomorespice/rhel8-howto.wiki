@@ -27,4 +27,5 @@ ListenPort = 31337
 PrivateKey = KEY
 EOT
 
+chmod 600 /etc/wireguard/{privatekey,wg0.conf}
 ```
