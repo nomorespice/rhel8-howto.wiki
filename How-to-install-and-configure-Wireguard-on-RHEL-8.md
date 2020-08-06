@@ -32,7 +32,7 @@ EOT
 
 chmod 600 /etc/wireguard/{privatekey,wg0.conf,client.psk}
 
-systemctl enable wg-quick@wg0
+systemctl --now enable wg-quick@wg0
 ```
 
 ### Add Peer
