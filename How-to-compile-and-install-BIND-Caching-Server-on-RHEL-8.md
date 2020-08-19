@@ -15,8 +15,7 @@ reboot
 ### Install required software
 
 ```bash
-dnf -y install openssl-devel.x86_64
-dnf -y install python36.x86_64
+dnf -y install openssl-devel python36
 ```
 
 ### Download and compile the BIND software
