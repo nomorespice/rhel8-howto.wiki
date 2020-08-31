@@ -154,6 +154,7 @@ IPRVersion=/etc/snort/rules/iplists
 snort_control=/usr/bin/snort_control
 snort_version=2.9.14.1
 disablesid=/etc/snort/pulledpork/disablesid.conf
+enablesid=/etc/snort/pulledpork/enablesid.conf
 version=0.7.4
 EOT
 ```
@@ -164,7 +165,13 @@ EOT
 
 ```bash
 /bin/cat << EOT >/etc/snort/pulledpork/disablesid.conf
-#ET DROP
+EOT
+```
+
+> Add any rules you would like to be enabled to this file
+
+```bash
+/bin/cat << EOT >/etc/snort/pulledpork/enablesid.conf
 EOT
 ```
 
