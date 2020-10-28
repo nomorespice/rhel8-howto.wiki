@@ -85,6 +85,7 @@ mkdir /var/log/snort/pcap
 chown -R snort /var/log/snort
 touch /etc/snort/rules/iplists/default.whitelist
 cp /var/src/snort*/etc/* /etc/snort
+ln -s /usr/local/bin/snort /sbin/snort
 ```
 
 ### Confine the Snort process using SELinux
