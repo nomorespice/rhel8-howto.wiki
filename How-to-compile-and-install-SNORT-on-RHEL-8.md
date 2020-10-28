@@ -155,7 +155,7 @@ snort_control=/usr/bin/snort_control
 snort_version=2.9.14.1
 disablesid=/etc/snort/pulledpork/disablesid.conf
 enablesid=/etc/snort/pulledpork/enablesid.conf
-version=0.7.4
+version=0.8.0
 EOT
 ```
 
