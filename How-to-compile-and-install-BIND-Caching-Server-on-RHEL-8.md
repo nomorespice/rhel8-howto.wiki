@@ -25,9 +25,9 @@ dnf -y install openssl-devel python36
 ```bash
 mkdir /var/src
 cd /var/src
-wget -4 https://ftp.isc.org/isc/bind9/cur/9.11/bind-9.11.23.tar.gz
-tar -zxvf bind-9.11.23.tar.gz
-cd bind-9.11.23
+wget -4 https://ftp.isc.org/isc/bind9/cur/9.11/bind-9.11.24.tar.gz
+tar -zxvf bind-9.11.24.tar.gz
+cd bind-9.11.24
 ./configure --sbindir=/usr/sbin
 make
 make install
