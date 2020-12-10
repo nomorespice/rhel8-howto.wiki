@@ -7,6 +7,10 @@ This procedure will guide you through the identity reset process on a Red Hat En
 
 ### Reset the systems identity
 
+> Be sure to modify the following to customize for your environment:
+> - Red Hat subscription USER
+> - Red Hat subscription PASSWORD
+
 ```bash
 subscription-manager clean
 /usr/sbin/logrotate -f /etc/logrotate.conf
