@@ -30,3 +30,8 @@ subscription-manager subscribe --auto
 insights-client --register
 dnf -y clean all
 ```
+### Reboot the system
+
+```bash
+reboot
+```
