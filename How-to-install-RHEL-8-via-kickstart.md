@@ -538,6 +538,7 @@ EOT
 /bin/sed -i "/Defaults specification/ a Defaults use_pty" /etc/sudoers
 /bin/sed -i "/Defaults specification/ a Defaults logfile\=\"\/var\/log\/sudo.log\"" /etc/sudoers
 /bin/touch /var/log/sudo.log
+/bin/sed -i 's/sudoers:    files sss/sudoers:    files/' /etc/nsswitch.conf
 /bin/sed -i "/messages/ i \/var\/log\/sudo.log" /etc/logrotate.d/syslog
 ```
 
