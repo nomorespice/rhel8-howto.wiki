@@ -102,12 +102,14 @@ module my-snort 1.0;
 
 require {
 type snort_t;
+class netlink_rdma_socket create;
 class capability dac_override;
 class packet_socket map;
         class capability sys_admin;
 }
 
 #============= snort_t ==============
+allow snort_t self:netlink_rdma_socket create;
 allow snort_t self:packet_socket map;
 allow snort_t self:capability sys_admin;
 allow snort_t self:capability dac_override;
