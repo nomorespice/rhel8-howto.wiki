@@ -51,9 +51,9 @@ EOT
 
 ```bash
 cd /var/src
-wget https://snort.org/downloads/snort/snort-2.9.17.tar.gz
-tar -zxvf snort-2.9.17.tar.gz 
-cd snort-2.9.17
+wget https://snort.org/downloads/snort/snort-2.9.18.tar.gz
+tar -zxvf snort-2.9.18.tar.gz 
+cd snort-2.9.18
 ./configure --enable-sourcefire
 make
 make install
