@@ -15,7 +15,8 @@ reboot
 ### Install required software
 
 ```bash
-dnf -y install openssl-devel python36
+subscription-manager repos --enable codeready-builder-for-rhel-8-x86_64-rpms
+dnf -y install libuv-devel libcap-devel openssl-devel python36
 ```
 
 ### Download and compile the BIND software
@@ -25,9 +26,9 @@ dnf -y install openssl-devel python36
 ```bash
 mkdir /var/src
 cd /var/src
-wget -4 https://ftp.isc.org/isc/bind9/cur/9.11/bind-9.11.32.tar.gz
-tar -zxvf bind-9.11.32.tar.gz
-cd bind-9.11.32
+wget -4 https://downloads.isc.org/isc/bind9/9.16.20/bind-9.16.20.tar.xz
+tar -xJvf bind-9.16.20.tar.xz
+cd bind-9.16.20
 ./configure --sbindir=/usr/sbin
 make
 make install
@@ -120,6 +121,7 @@ options {
  pid-file "/var/run/named.pid";
  statistics-file "/var/run/named.stats";
  dump-file "/var/run/named.db";
+ session-keyfile "/var/run/session.key";
  zone-statistics yes;
  recursive-clients 4000;
  version none;
@@ -185,6 +187,25 @@ chmod -R ug=rwx,o=rx /var/named/chroot/var/named/
 
 restorecon -Rv /var/named/chroot/
 chcon -t var_run_t /var/named/chroot/var/run
+```
+### Add Selinux policy for rndc
+
+```bash
+/bin/cat << EOT >/var/src/my-rndc.te
+module my-rndc 1.0;
+
+require {
+        type ndc_t;
+        class process setsched;
+}
+
+#============= ndc_t ==============
+allow ndc_t self:process setsched;
+EOT
+
+checkmodule -M -m -o /var/src/my-rndc.mod /var/src/my-rndc.te
+semodule_package -o /var/src/my-rndc.pp -m /var/src/my-rndc.mod
+semodule -i /var/src/my-rndc.pp
 ```
 
 ### Build, enable and start the named systemd service
