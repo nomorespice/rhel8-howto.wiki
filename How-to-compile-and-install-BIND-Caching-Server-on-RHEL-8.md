@@ -188,7 +188,7 @@ chmod -R ug=rwx,o=rx /var/named/chroot/var/named/
 restorecon -Rv /var/named/chroot/
 chcon -t var_run_t /var/named/chroot/var/run
 ```
-### Add Selinux policy for rndc
+### Add SELinux policy for rndc
 
 ```bash
 /bin/cat << EOT >/var/src/my-rndc.te
