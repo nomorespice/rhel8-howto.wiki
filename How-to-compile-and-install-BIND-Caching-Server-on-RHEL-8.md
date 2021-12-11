@@ -82,7 +82,7 @@ sed -i '/\/var\/log\/messages/ a \/var\/log\/named.log' /etc/logrotate.d/syslog
 ### Create the rndc (remote name daemon control) key file and associated links
 
 ```bash
-rndc-confgen -a -A hmac-sha256 -c /var/named/chroot/etc/rndc.key -r /dev/urandom -u named
+rndc-confgen -a -A hmac-sha256 -c /var/named/chroot/etc/rndc.key -u named
 ```
 
 ### Create the main named configuration file
