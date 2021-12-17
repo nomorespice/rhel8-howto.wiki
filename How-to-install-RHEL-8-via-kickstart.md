@@ -344,7 +344,6 @@ EOT
 ```bash
 /bin/systemctl stop firewalld
 /bin/systemctl disable firewalld
-/bin/systemctl mask ctrl-alt-del.target
 
 mkdir /script
 
