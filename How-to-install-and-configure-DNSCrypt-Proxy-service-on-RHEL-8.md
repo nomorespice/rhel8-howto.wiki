@@ -8,7 +8,7 @@ DNSCrypt Proxy is a flexible DNS proxy, with support for modern encrypted DNS pr
 ### Install required software
 
 ```bash
-yum --enablerepo=epel install dnscrypt-proxy
+yum -y --enablerepo=epel install dnscrypt-proxy
 ```
 
 ### Configure DNSCrypt Proxy service
