@@ -666,6 +666,7 @@ EOT
 ```bash
 /usr/bin/dnf -y install https://dl.fedoraproject.org/pub/epel/epel-release-latest-8.noarch.rpm
 /usr/bin/dnf config-manager --disable epel
+/usr/bin/dnf config-manager --disable epel-modular
 
 /sbin/subscription-manager register --username=USER --password='PASSWORD'
 /sbin/subscription-manager subscribe --auto
