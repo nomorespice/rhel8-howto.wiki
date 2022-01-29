@@ -239,7 +239,7 @@ USER_UPDATE_RULES="y"
 USER_AGENT_SERVER_IP="192.168.1.10"
 EOT
 
-/var/src/ossec-hids-3.3.0/install.sh
+/var/src/ossec-hids-3.6.0/install.sh
 /bin/touch /var/ossec/etc/shared/agent.conf
 
 /bin/cat <<\EOT >/var/ossec/etc/ossec.conf
