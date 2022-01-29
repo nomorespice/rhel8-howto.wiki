@@ -78,6 +78,7 @@ bind-utils
 chrony
 gcc
 insights-client
+libevent-devel
 lsof
 mailx
 make
