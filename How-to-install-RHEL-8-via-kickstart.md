@@ -116,6 +116,10 @@ EOT
 
 reboot
 ```
+### Disable radio
+
+/usr/bin/nmcli radio all off
+
 ### Configure the Chrony service
 
 > Be sure to add your own NTP server IP address/host name.
@@ -125,7 +129,6 @@ reboot
 /bin/sed -i '1s/^/server 192.168.1.2 iburst \n/' /etc/chrony.conf
 /bin/systemctl enable chronyd
 ```
-
 
 ### Configure the SNMP service
 
@@ -184,6 +187,9 @@ EOT
 /bin/sed -i "/#### RULES ####/ i # Disable rate-limiting" /etc/rsyslog.conf
 /bin/sed -i '/#### RULES ####/ i \$RepeatedMsgReduction off' /etc/rsyslog.conf
 /bin/sed -i '/#### RULES ####/ i #' /etc/rsyslog.conf
+/bin/sed -i "/#### RULES ####/ i # Default file permissions" /etc/rsyslog.conf
+/bin/sed -i '/#### RULES ####/ i \$FileCreateMode 0640' /etc/rsyslog.conf
+/bin/sed -i '/#### RULES ####/ i #' /etc/rsyslog.conf
 ```
 
 ### Configure the journald service
@@ -199,11 +205,21 @@ EOT
 ```bash
 /bin/echo "root" > /etc/cron.allow
 /bin/echo "root" > /etc/at.allow
+/usr/bin/chmod og-rwx /etc/crontab
+/usr/bin/chmod og-rwx /etc/cron.hourly
+/usr/bin/chmod og-rwx /etc/cron.weekly
+/usr/bin/chmod og-rwx /etc/cron.daily
+/usr/bin/chmod og-rwx /etc/cron.monthly
+/usr/bin/chmod og-rwx /etc/cron.d
+/bin/rm /etc/cron.deny
+/bin/rm /etc/at.deny
+/usr/bin/chmod og-rwx /etc/cron.allow
+/usr/bin/chmod og-rwx /etc/at.allow
 ```
 
 ### Configure the sshd service
 
-> - Modify the sshd port and address family as required
+> - Modify the sshd port/address family and USERNAME allowed as required
 
 ```bash
 /bin/sed -i "s/#AddressFamily any/AddressFamily inet6/" /etc/ssh/sshd_config
@@ -218,6 +234,7 @@ EOT
 /bin/sed -i "s/#MaxStartups 10:30:100/MaxStartups 10:30:60/" /etc/ssh/sshd_config
 /bin/sed -i "s/#MaxSessions 10/MaxSessions 4/" /etc/ssh/sshd_config
 /bin/sed -i 's/HostKey \/etc\/ssh\/ssh_host_ed25519_key/#HostKey \/etc\/ssh\/ssh_host_ed25519_key/' /etc/ssh/sshd_config
+bin/echo "AllowUsers USERNAME" >> /etc/ssh/sshd_config
 ```
 
 ### Install the OSSEC HIDS client
@@ -443,6 +460,8 @@ net.ipv6.conf.default.accept_redirects=0
 net.ipv6.conf.all.disable_ipv6=0
 net.ipv6.conf.default.disable_ipv6=0
 net.ipv6.conf.lo.disable_ipv6=0
+net.ipv6.conf.all.accept_source_route = 0
+net.ipv6.conf.default.accept_source_route = 0
 EOT
 /sbin/tuned-adm profile system_vm
 ```
@@ -474,21 +493,19 @@ EOT
 ```bash
 /bin/echo -E "alias vi='vim'" >> /root/.bashrc
 /bin/echo -E "HISTTIMEFORMAT=\"%Y/%m/%d - %H:%M:%S \"" >> /root/.bashrc
-/bin/echo -E "TMOUT=3600" >> /root/.bashrc
-/bin/echo -E "readonly TMOUT" >> /root/.bashrc
+/bin/echo -E "readonly TMOUT=3600" >> /root/.bashrc
 /bin/echo -E "export TMOUT" >> /root/.bashrc
 
 /bin/echo -E "alias vi='vim'" >> /etc/skel/.bashrc
 /bin/echo -E "HISTTIMEFORMAT=\"%Y/%m/%d - %H:%M:%S \"" >> /etc/skel/.bashrc
-/bin/echo -E "TMOUT=3600" >> /etc/skel/.bashrc
-/bin/echo -E "readonly TMOUT" >> /etc/skel/.bashrc
+/bin/echo -E "readonly TMOUT=3600" >> /etc/skel/.bashrc
 /bin/echo -E "export TMOUT" >> /etc/skel/.bashrc
 
 /bin/sed -i 's/umask 002/umask 027/' /etc/bashrc
 /bin/sed -i 's/umask 002/umask 027/' /etc/profile
 
-/bin/echo "TMOUT=900" >> /etc/bashrc
-/bin/echo "TMOUT=900" >> /etc/profile
+/bin/echo "readonly TMOUT=900 ; export TMOUT" >> /etc/bashrc
+/bin/echo "readonly TMOUT=900 ; export TMOUT" >> /etc/profile
 ```
 
 ### Disable insecure technologies
@@ -525,6 +542,10 @@ EOT
 /bin/cat << EOT >/etc/modprobe.d/tipc.conf
 install tipc /bin/true
 EOT
+
+/bin/cat << EOT >/etc/modprobe.d/usb_storage.conf
+install usb-storage /bin/true
+EOT
 ```
 
 ### Set security on the temporary file system
@@ -555,16 +576,20 @@ EOT
 /usr/sbin/grub2-mkconfig -o /boot/grub2/grub.cfg
 ```
 
-### Limit memory core dump size
+### Secure core dump
 
 ```bash
 /bin/echo '* hard core 0' >> /etc/security/limits.conf
+/bin/echo "fs.suid_dumpable = 0" >> /etc/sysctl.conf
+/bin/echo "kernel.randomize_va_space = 2" >> /etc/sysctl.conf
+/bin/echo "Storage=none" >> /etc/systemd/coredump.conf
+/bin/echo "ProcessSizeMax=0" >> /etc/systemd/coredump.conf
 ```
 
 ### Secure root account console login
 
 ```bash
-/bin/echo > /etc/securetty
+/usr/bin/touch /etc/securetty
 ```
 
 ### Configure user authentication and password settings
@@ -580,6 +605,7 @@ EOT
 /bin/sed -i "s/# ocredit = 1/ocredit = -1/" /etc/security/pwquality.conf
 
 /sbin/useradd -D -f 30
+/bin/sed -i 's/077/027/' /etc/login.defs
 ```
 
 ### Configure auditd
