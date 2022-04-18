@@ -234,7 +234,10 @@ EOT
 /bin/sed -i "s/#MaxStartups 10:30:100/MaxStartups 10:30:60/" /etc/ssh/sshd_config
 /bin/sed -i "s/#MaxSessions 10/MaxSessions 4/" /etc/ssh/sshd_config
 /bin/sed -i 's/HostKey \/etc\/ssh\/ssh_host_ed25519_key/#HostKey \/etc\/ssh\/ssh_host_ed25519_key/' /etc/ssh/sshd_config
-bin/echo "AllowUsers USERNAME" >> /etc/ssh/sshd_config
+/bin/sed -i "s/aes256-cbc\,//" /etc/crypto-policies/back-ends/opensshserver.config
+/bin/sed -i "s/\,aes128-cbc//" /etc/crypto-policies/back-ends/opensshserver.config
+/bin/sed -i "s/diffie-hellman-group-exchange-sha1\,//" /etc/crypto-policies/back-ends/opensshserver.config
+/bin/echo "AllowUsers USERNAME" >> /etc/ssh/sshd_config
 ```
 
 ### Install the OSSEC HIDS client
