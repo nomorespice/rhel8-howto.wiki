@@ -1,4 +1,4 @@
-Red Hat Enterprise Linux 8 provides core operating system functions and capabilities for application infrastructure. This guide will walk you through the process of installing and securing a Red Hat Enterprise Linux 8 server according to the CIS benchmark version 1.0.0.
+Red Hat Enterprise Linux 8 provides core operating system functions and capabilities for application infrastructure. This guide will walk you through the process of installing and securing a Red Hat Enterprise Linux 8 server according to the CIS benchmark version 1.0.1.
 
 > This document assumes that:
 > - you are installing the RHEL 8 x64 Operating System
