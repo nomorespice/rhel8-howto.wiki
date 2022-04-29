@@ -60,6 +60,24 @@ htpasswd -c /usr/local/nagios/etc/htpasswd.users nagiosadmin
 /bin/sed -i 's/#LoadModule authn_core_module/LoadModule authn_core_module/g' /etc/httpd/conf.modules.d/00-base.conf
 /bin/sed -i 's/#LoadModule authn_file_module/LoadModule authn_file_module/g' /etc/httpd/conf.modules.d/00-base.conf
 ```
+### Configure SELinux
+
+```bash
+/bin/cat << EOT >/var/src/my-cmdcgi.te
+module my-cmdcgi 1.0;
+
+require {
+	type httpd_sys_script_t;
+	type usr_t;
+	class fifo_file { getattr open write };
+}
+allow httpd_sys_script_t usr_t:fifo_file { getattr open write };
+EOT
+
+checkmodule -M -m -o /var/src/my-cmdcgi.mod /var/src/my-cmdcgi.te
+semodule_package -o /var/src/my-cmdcgi.pp -m /var/src/my-cmdcgi.mod
+semodule -i /var/src/my-cmdcgi.pp
+```
 ### Start and enable required services
 
 ```bash
