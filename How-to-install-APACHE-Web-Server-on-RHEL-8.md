@@ -205,6 +205,7 @@ certbot certonly --manual -d HOSTNAME.EXAMPLE.COM --preferred-challenges dns
 
 ```bash
 /bin/mv /etc/httpd/conf.d/autoindex.conf /etc/httpd/conf.d/autoindex.conf.orig
+/usr/bin/touch /etc/httpd/conf.d/autoindex.conf
 ```
 
 ### Add weekly rotation to the httpd log files and keep 13 weeks of history
