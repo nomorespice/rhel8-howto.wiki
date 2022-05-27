@@ -27,9 +27,9 @@ usermod -a -G nagcmd apache
 
 ```bash
 cd /var/src
-wget https://assets.nagios.com/downloads/nagioscore/releases/nagios-4.4.5.tar.gz -O nagios-4.4.5.tar.gz
-tar xzf nagios-4.4.5.tar.gz
-cd nagios-4.4.5
+wget https://assets.nagios.com/downloads/nagioscore/releases/nagios-4.4.7.tar.gz -O nagios-4.4.7.tar.gz
+tar xzf nagios-4.4.7.tar.gz
+cd nagios-4.4.7
 ./configure --with-command-group=nagcmd
 make all
 make install
@@ -41,9 +41,9 @@ make install-exfoliation
 make install-webconf
 
 cd /var/src
-wget https://nagios-plugins.org/download/nagios-plugins-2.3.0.tar.gz -O nagios-plugins-2.3.0.tar.gz
-tar xzf nagios-plugins-2.3.0.tar.gz
-cd nagios-plugins-2.3.0
+wget https://nagios-plugins.org/download/nagios-plugins-2.3.3.tar.gz -O nagios-plugins-2.3.3.tar.gz
+tar xzf nagios-plugins-2.3.3.tar.gz
+cd nagios-plugins-2.3.3
 ./configure --with-nagios-user=nagios --with-nagios-group=nagios
 make
 make install
