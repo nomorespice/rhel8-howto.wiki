@@ -186,6 +186,7 @@ chown -R named:named /var/named/chroot/var/named/
 chmod -R ug=rwx,o=rx /var/named/chroot/var/named/
 
 restorecon -Rv /var/named/chroot/
+restorecon -v /usr/local/lib/python3.6/site-packages/*
 chcon -t var_run_t /var/named/chroot/var/run
 ```
 ### Add SELinux policy for rndc
