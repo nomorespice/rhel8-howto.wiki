@@ -9,8 +9,8 @@ WireGuard is a free and open-source software application and communication proto
 
 ```bash
 subscription-manager repos --enable codeready-builder-for-rhel-8-$(arch)-rpms
-yum copr enable jdoss/wireguard
-dnf -y --enablerepo=epel install wireguard-dkms wireguard-tools
+yum install https://www.elrepo.org/elrepo-release-8.el8.elrepo.noarch.rpm
+yum --enablerepo=epel install kmod-wireguard wireguard-tools
 modprobe wireguard
 ```
 
