@@ -222,8 +222,6 @@ EOT
 > - Modify the sshd port/address family and USERNAME allowed as required
 
 ```bash
-/bin/sed -i "s/#AddressFamily any/AddressFamily inet6/" /etc/ssh/sshd_config
-/bin/sed -i "s/#Port 22/Port 5224/" /etc/ssh/sshd_config
 /bin/sed -i "s/PermitRootLogin yes/PermitRootLogin no/" /etc/ssh/sshd_config
 /bin/sed -i "s/#Banner none/Banner \/etc\/issue/" /etc/ssh/sshd_config
 /bin/sed -i "s/X11Forwarding yes/X11Forwarding no/" /etc/ssh/sshd_config
