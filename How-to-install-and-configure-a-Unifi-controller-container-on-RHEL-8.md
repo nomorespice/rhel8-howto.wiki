@@ -36,5 +36,5 @@ Type=idle
 WantedBy=multi-user.target
 EOT
 
-/usr/bin/systemctl enable --now pi-hole.service
+/usr/bin/systemctl enable --now unifi-controller.service
 ```
