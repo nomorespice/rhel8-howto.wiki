@@ -26,9 +26,9 @@ dnf -y install libuv-devel libcap-devel openssl-devel python36
 ```bash
 mkdir /var/src
 cd /var/src
-wget -4 https://downloads.isc.org/isc/bind9/9.16.37/bind-9.16.37.tar.xz
-tar -xJvf bind-9.16.37.tar.xz
-cd bind-9.16.37
+wget -4 https://downloads.isc.org/isc/bind9/9.16.42/bind-9.16.42.tar.xz
+tar -xJvf bind-9.16.42.tar.xz
+cd bind-9.16.42
 ./configure --sbindir=/usr/sbin
 make
 make install
