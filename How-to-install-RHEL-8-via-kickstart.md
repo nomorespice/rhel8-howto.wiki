@@ -118,7 +118,9 @@ reboot
 ```
 ### Disable radio
 
+```bash
 /usr/bin/nmcli radio all off
+```
 
 ### Configure the Chrony service
 
