@@ -9,7 +9,7 @@ BIND (Berkeley Internet Name Domain), or named is the most widely used Domain Na
 
 ```bash
 subscription-manager repos --enable codeready-builder-for-rhel-8-x86_64-rpms
-dnf -y install libuv-devel libcap-devel openssl-devel python36
+dnf -y install libuv-devel libcap-devel libnghttp2-devel openssl-devel python36
 ```
 
 ### Download and compile the BIND software
@@ -19,9 +19,9 @@ dnf -y install libuv-devel libcap-devel openssl-devel python36
 ```bash
 mkdir /var/src
 cd /var/src
-wget -4 https://downloads.isc.org/isc/bind9/9.16.48/bind-9.16.48.tar.xz
-tar -xJvf bind-9.16.48.tar.xz
-cd bind-9.16.48
+wget -4 https://downloads.isc.org/isc/bind9/9.18.24/bind-9.18.24.tar.xz
+tar -xJvf bind-9.18.24.tar.xz
+cd bind-9.18.24
 ./configure --sbindir=/usr/sbin
 make
 make install
